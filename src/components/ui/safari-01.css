@@ -1,0 +1,82 @@
+.safari-01 {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #1c1c1e;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  font-family: -apple-system, "Inter", system-ui, sans-serif;
+}
+.safari-01__bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  background: #2b2b2e;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+.safari-01__lights { display: flex; align-items: center; gap: 8px; width: 64px; }
+.safari-01__light {
+  width: 12px; height: 12px; border-radius: 50%; border: 0; padding: 0; display: block; flex-shrink: 0;
+}
+.safari-01__light--close { background: #ff5f57; cursor: pointer; position: relative; }
+.safari-01__light--close::after { content: ""; position: absolute; inset: -6px; }
+.safari-01__light--close:hover { filter: brightness(1.15); }
+.safari-01__light--close:focus-visible { outline: 2px solid #0071e3; outline-offset: 3px; }
+.safari-01__light--min { background: #febc2e; }
+.safari-01__light--max { background: #28c840; }
+.safari-01__nav { display: flex; gap: 6px; color: rgba(255, 255, 255, 0.4); }
+.safari-01__address {
+  flex: 1;
+  min-width: 0;
+  max-width: 560px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: #1c1c1e;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 13px;
+  user-select: none;
+  cursor: default;
+  position: relative;
+}
+.safari-01__address span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.safari-01__reload { position: absolute; right: 10px; opacity: 0.45; }
+.safari-01__spacer { width: 64px; flex-shrink: 0; }
+.safari-01__view { flex: 1; min-height: 0; background: #0f1012; }
+.safari-01__frame { width: 100%; height: 100%; border: 0; display: block; background: #0f1012; }
+
+.safari-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 9, 10, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: safari-fade 0.22s ease-out both;
+}
+.safari-modal__win {
+  width: min(70vw, 1100px);
+  height: 80vh;
+  min-width: 600px;
+  max-height: calc(100vh - 32px);
+  animation: safari-pop 0.28s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+@keyframes safari-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes safari-pop { from { opacity: 0; transform: scale(0.94) translateY(12px); } to { opacity: 1; transform: none; } }
+@media (max-width: 860px) { .safari-modal__win { width: calc(100vw - 48px); min-width: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .safari-modal, .safari-modal__win { animation: none; }
+}
