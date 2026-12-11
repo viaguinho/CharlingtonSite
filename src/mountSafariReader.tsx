@@ -48,7 +48,7 @@ function SafariModal({ href, title, onClose }: { href: string; title: string; on
       onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}
     >
       <div className="safari-modal__win">
-        <Safari_01 address={address} src={url.pathname + url.search + url.hash} title={title} onClose={onClose} />
+        <Safari_01 address={address} shareUrl={url.href} src={url.pathname + url.search + url.hash} title={title} onClose={onClose} />
       </div>
     </div>
   );
