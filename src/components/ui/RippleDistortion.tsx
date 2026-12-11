@@ -455,8 +455,8 @@ const RippleDistortion = ({
     const loop = (now: number) => {
       raf = requestAnimationFrame(loop);
       
-      // Update texture on every frame if video is playing
-      if (videoElement && videoElement.readyState >= 2 && !videoElement.paused) {
+      // Update the texture every frame once the video has data (a paused video still shows its frame, never black)
+      if (videoElement && videoElement.readyState >= 2) {
         imageTexture.needsUpdate = true;
       }
       

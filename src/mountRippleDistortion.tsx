@@ -1,6 +1,5 @@
 import { StrictMode, useRef, useState, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
-import Ripple from './components/canvasui/Ripple';
 import RippleDistortion from './components/ui/RippleDistortion';
 
 function CombinedRipples({ videoSrc }: { videoSrc: string }) {
@@ -8,14 +7,38 @@ function CombinedRipples({ videoSrc }: { videoSrc: string }) {
   const [videoReady, setVideoReady] = useState(false);
 
   useEffect(() => {
-    if (videoRef.current) {
-      setVideoReady(true);
-      videoRef.current.playbackRate = 0.5;
-    }
+    const video = videoRef.current;
+    if (!video) return;
+    setVideoReady(true);
+    video.playbackRate = 0.5;
+    // React only sets `muted` as a property; some browsers need the attribute too to allow autoplay.
+    video.defaultMuted = true;
+    video.setAttribute('muted', '');
+    const tryPlay = () => {
+      if (video.paused) video.play().catch(() => {});
+    };
+    tryPlay();
+    // Browsers may pause a muted autoplay video they judge not visible: start it again when the card shows.
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) tryPlay();
+    });
+    io.observe(video);
+    const onVisible = () => { if (!document.hidden) tryPlay(); };
+    document.addEventListener('visibilitychange', onVisible);
+    window.addEventListener('pointerdown', tryPlay, { passive: true });
+    video.addEventListener('pause', tryPlay);
+    return () => {
+      io.disconnect();
+      document.removeEventListener('visibilitychange', onVisible);
+      window.removeEventListener('pointerdown', tryPlay);
+      video.removeEventListener('pause', tryPlay);
+    };
   }, []);
 
   return (
-    <Ripple trigger="click" tint={[0, 0.443, 0.89]} style={{ width: '100%', height: '100%' }}>
+    // No outer click-ripple wrapper: in browsers with HTML-in-canvas (Chrome 14x+) it redraws its children
+    // through a canvas, which turns the video and its WebGL canvas black. RippleDistortion has its own ripple.
+    <>
       <div style={{ position: 'relative', width: '100%', height: '100%' }}>
         <video 
           ref={videoRef}
@@ -25,7 +48,7 @@ function CombinedRipples({ videoSrc }: { videoSrc: string }) {
           muted 
           playsInline 
           className="comunidade-video"
-          style={{ opacity: 0, position: 'absolute', inset: 0 }}
+          style={{ opacity: 0.01, position: 'absolute', inset: 0 }}
           onPlay={(e) => {
             e.currentTarget.playbackRate = 0.5;
           }}
@@ -52,7 +75,7 @@ function CombinedRipples({ videoSrc }: { videoSrc: string }) {
           />
         )}
       </div>
-    </Ripple>
+    </>
   );
 }
 
